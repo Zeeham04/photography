@@ -29,6 +29,6 @@ Keep the `./` at the start of file paths, so the site works at either kind of ad
 
 Change the letters after `?v=` next to that file's name near the top of `index.html`. That makes browsers load the new version right away.
 
-## The photo strand at the top
+## The floating photos at the top
 
-The DNA strand shows every photo listed in `data-photos` near the top of `index.html`, in that order (sorted by colour). Each entry is a photo's name and its main colour, such as `tram#7a1c22`, and uses a 480 x 640 file in `photos/` ending in `-card.jpg`.
+The photos floating behind the title take turns showing every photo listed in `data-photos` near the top of `index.html`, in that order (sorted by colour). Each entry is a photo's name and its main colour, such as `tram#7a1c22`, and uses a 480 x 640 file in `photos/` ending in `-card.jpg`.

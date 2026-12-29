@@ -18,75 +18,105 @@
   const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
   addEventListener('scroll', requestTick, { passive: true });
 
-  /* Hero helix: two strands of photos that twist as they travel, follow a drag, and turn with the scroll */
+  /* Opening: photos float behind the title. Scrolling dives through an eye into About, then gathers the photos up. */
+  const opening = $('.opening');
   const hero = $('.hero');
-  const carousel = $('.carousel');
-  const helix = $('.helix');
+  const sky = $('.sky');
+  const shade = $('.shade', sky);
+  const about = $('.about');
   const drift = $('.drift');
   const heroText = $('.hero-text');
-  // 23 pairs of places. A pair that leaves one end joins the other with the next photos in colour order.
-  const places = $$('img', helix);
-  const pairs = places.length / 2;
-  const wheel = helix.dataset.photos.split(' ').map((p) => p.split('#'));
-  const loop = (n, size) => ((n % size) + size) % size;
-  const PAIR = 60; // degrees of spin for each pair that goes by
-  let twist = 36;
-  let middle = null;
-  let reach = 0;
-  let spacing = 1;
-  function fillHelix(at) {
-    if (at === middle) return;
-    middle = at;
-    for (let k = 0; k < pairs; k++) {
-      const j = k % 2 ? (k + 1) / 2 : -k / 2; // middle first, so it loads first
-      for (let side = 0; side < 2; side++) {
-        const place = places[loop(at + j, pairs) * 2 + side];
-        place.style.setProperty('--j', j);
-        place.hidden = Math.abs(j) > reach;
-        const [id, colour] = wheel[loop((at + j) * 2 + side, wheel.length)];
-        if (place.hidden || place.dataset.id === id) continue;
-        place.dataset.id = id;
-        place.style.backgroundColor = `#${colour}`;
-        place.src = `./photos/${id}-card.jpg`;
+  const floaters = $$('img', sky);
+  const wheel = sky.dataset.photos.split(' ').map((p) => p.split('#'));
+  const words = (() => {
+    const p = $('p', about);
+    p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="word">${w}</span>`).join(' ');
+    return $$('.word', p);
+  })();
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const part = (t, from, to) => clamp((t - from) / (to - from));
+  let floatTime = 0; // seconds of drifting, which stops when paused
+  let sway = { x: 0, y: 0 };
+  let dive = 0; // 0 at the title, 1 at About
+  let gather = 0; // 0 at About, 1 when the photos are in a pile
+  let eyeAt = null;
+  function drawSky() {
+    const W = sky.offsetWidth;
+    const H = sky.offsetHeight;
+    const count = W < 700 ? 14 : floaters.length;
+    const rush = 0.4 * (1 - clamp(floatTime / 2.4)) ** 3; // the photos fly in when the page opens
+    const travel = floatTime * 0.014 - rush + smooth(dive) * 0.75;
+    const pull = smooth(gather);
+    floaters.forEach((img, k) => {
+      img.hidden = k >= count;
+      if (img.hidden) return;
+      // Each photo comes slowly closer; when it has gone past, it starts again far away as the next one in colour order.
+      const run = k / count + travel;
+      const lap = Math.floor(run);
+      const u = run - lap;
+      const n = k + lap * count;
+      const [id, colour] = wheel[((n % wheel.length) + wheel.length) % wheel.length];
+      if (img.dataset.id !== id) {
+        img.dataset.id = id;
+        img.style.backgroundColor = `#${colour}`;
+        img.src = `./photos/${id}-card.jpg`;
       }
-    }
+      const near = 1 / (1.55 - 0.8 * u);
+      const angle = n * 2.39996;
+      const far = 0.3 + 0.7 * ((((n * 0.618) % 1) + 1) % 1);
+      const x = (Math.cos(angle) * far * 0.6 * near + Math.sin(floatTime * 0.33 + k * 1.7) * 0.022) * W + sway.x * 26 * near;
+      const y = (Math.sin(angle) * far * 0.62 * near + Math.cos(floatTime * 0.27 + k * 2.3) * 0.03) * H + sway.y * 20 * near;
+      const mix = (from, to) => (from + (to - from) * pull).toFixed(2);
+      const turn = Math.sin(floatTime * 0.23 + k) * 6 + ((k * 7) % 9) - 4;
+      const seen = Math.min(u / 0.14, (1 - u) / 0.12, 1) * (0.7 + 0.3 * u);
+      img.style.transform = `translate3d(${mix(x, ((k * 5) % 7) - 3)}px, ${mix(y, ((k * 3) % 7) - 3)}px, 0) perspective(900px) rotateX(${mix(Math.sin(floatTime * 0.31 + k * 2) * 16, 0)}deg) rotateY(${mix(Math.cos(floatTime * 0.29 + k * 3) * 20, 0)}deg) rotate(${mix(turn, ((k * 11) % 25) - 12)}deg) scale(${(near + (1 - near) * pull).toFixed(3)})`;
+      img.style.opacity = mix(seen, 1);
+      img.style.zIndex = Math.round(u * 100);
+    });
+    shade.style.opacity = (0.85 + part(dive, 0.7, 1) * 0.15 * (1 - pull) - pull * 0.75).toFixed(3);
   }
-  // Fits the strand to the screen: how many pairs it needs, and the rungs and backbones between them.
-  function buildHelix() {
-    const styles = getComputedStyle(carousel);
-    const read = (name) => parseFloat(styles.getPropertyValue(name));
-    const upright = read('--lean') < -45;
-    const gap = read('--gap');
-    const wide = read('--wide');
-    twist = read('--twist');
-    spacing = helix.offsetWidth * gap;
-    // Each backbone is a chain of straight pieces, two between neighbouring pairs
-    const half = (twist / 4) * (Math.PI / 180);
-    const rise = 2 * wide * Math.sin(half);
-    helix.style.setProperty('--len', (Math.hypot(gap / 2, rise) * 1.03).toFixed(4));
-    helix.style.setProperty('--mid', (wide * Math.cos(half)).toFixed(4));
-    helix.style.setProperty('--pitch', `${-Math.atan2(rise, gap / 2)}rad`);
-    const length = upright ? carousel.offsetHeight : carousel.offsetWidth;
-    const need = Math.min((pairs - 1) / 2, Math.ceil((length / spacing / 2) * 1.25) + 1);
-    if (need === reach) return;
-    reach = need;
-    middle = null;
-    let ladder = $('.ladder', helix);
-    if (!ladder) {
-      ladder = document.createElement('div');
-      ladder.className = 'ladder';
-      helix.prepend(ladder);
-    }
-    let parts = '';
-    for (let j = -reach; j <= reach; j++) {
-      parts += `<i class="rung" style="--j:${j}"></i>`;
-      if (j === reach) break;
-      for (const at of [j + 0.25, j + 0.75]) for (const side of [0, 1]) for (const flat of [0, 90]) parts += `<i class="bone" style="--j:${at};--side:${side};--flat:${flat}deg"></i>`;
-    }
-    ladder.innerHTML = parts;
+  // Where the first eye sits, so the dive can aim for its pupil.
+  function findEye() {
+    heroText.style.transform = '';
+    const text = heroText.getBoundingClientRect();
+    const eye = $('.eye', heroText).getBoundingClientRect();
+    const x = eye.left + eye.width * 0.51;
+    const y = eye.top + eye.height * 0.49;
+    const box = hero.getBoundingClientRect();
+    eyeAt = {
+      x: x - text.left, y: y - text.top,
+      toX: box.left + box.width / 2 - x, toY: box.top + box.height / 2 - y,
+      zoom: Math.max(20, Math.hypot(box.width, box.height) * 0.3 / (eye.width * 0.085)),
+    };
   }
-  buildHelix();
-  new ResizeObserver(() => { buildHelix(); startHelix(); }).observe(carousel);
+  function drawOpening() {
+    if (reduced.matches) return;
+    if (dive > 0) {
+      if (!eyeAt) findEye();
+      const t = dive ** 1.25;
+      const aim = smooth(part(dive, 0, 0.5));
+      heroText.style.transformOrigin = `${eyeAt.x}px ${eyeAt.y}px`;
+      heroText.style.transform = `translate(${(eyeAt.toX * aim).toFixed(1)}px, ${(eyeAt.toY * aim).toFixed(1)}px) scale(${(eyeAt.zoom ** t).toFixed(4)})`;
+    } else {
+      heroText.style.transform = '';
+      eyeAt = null;
+    }
+    heroText.style.opacity = 1 - part(dive, 0.74, 0.9);
+    [hero.firstElementChild, drift, $('.cue', hero)].forEach((el) => { el.style.opacity = 1 - part(dive, 0, 0.18); });
+    hero.style.pointerEvents = dive > 0.3 ? 'none' : '';
+    about.style.opacity = part(dive, 0.86, 0.95) * (1 - part(gather, 0.05, 0.5));
+    about.style.transform = `translateY(${(-gather * 22).toFixed(2)}vh) scale(${(0.7 + 0.3 * smooth(part(dive, 0.8, 1))).toFixed(4)})`;
+    const lit = part(dive, 0.86, 1) * (words.length + 8);
+    words.forEach((w, i) => {
+      const on = clamp((lit - i) / 8);
+      w.style.opacity = 0.08 + 0.92 * on;
+      w.style.transform = on < 1 ? `translateY(${((1 - on) * 0.45).toFixed(3)}em)` : '';
+    });
+  }
+  function clearOpening() {
+    dive = 0; gather = 0; eyeAt = null;
+    [heroText, about, hero, drift, hero.firstElementChild, $('.cue', hero), ...words].forEach((el) => { el.style.transform = ''; el.style.opacity = ''; el.style.pointerEvents = ''; });
+  }
   // The eyes in the title follow the pointer; left alone, they look around. They blink either way.
   const irises = $$('.iris', hero);
   const lids = $$('.lid', hero);
@@ -104,7 +134,8 @@
   }, { passive: true });
   function moveEyes(now, dt) {
     if (reduced.matches) return;
-    if (!paused && now - look.pointerAt > 4000 && now > look.next) {
+    if (dive > 0.02) { look.toX = 0; look.toY = 0; } // look straight ahead for the dive
+    else if (!paused && now - look.pointerAt > 4000 && now > look.next) {
       const straight = Math.random() < 0.35;
       look.toX = straight ? 0 : Math.random() * 2 - 1;
       look.toY = straight ? 0 : Math.random() * 1.6 - 0.6;
@@ -115,52 +146,48 @@
     look.y += (look.toY - look.y) * step;
     const shift = `translate(${(look.x * 17).toFixed(2)} ${(look.y * 9).toFixed(2)})`;
     irises.forEach((iris) => iris.setAttribute('transform', shift));
-    if (!paused && now > look.blink) {
+    if (!paused && dive < 0.02 && now > look.blink) {
       const shut = [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.02)', offset: 0.4 }, { transform: 'scaleY(0.02)', offset: 0.55 }, { transform: 'scaleY(1)' }];
       lids.forEach((lid) => lid.animate(shut, { duration: 260, easing: 'ease-in-out' }));
       look.blink = now + (Math.random() < 0.2 ? 380 : 2600 + Math.random() * 3200);
     }
   }
-  let angle = 0;
-  let speed = 0;
   let paused = false;
-  let dragX = null;
   let heroSeen = true;
   let lastTime = 0;
-  let helixFrame = 0;
-  function turnHelix(now) {
-    helixFrame = 0;
-    const dt = Math.min(now - lastTime, 50) / 16.7;
+  let openingFrame = 0;
+  function playOpening(now) {
+    openingFrame = 0;
+    const ms = Math.min(now - lastTime, 50);
+    const dt = ms / 16.7;
     lastTime = now;
-    if (dragX === null) {
-      if (!paused && !reduced.matches) angle -= 0.3 * dt;
-      angle += speed * dt;
-      speed *= 0.94 ** dt;
-    }
-    const scrolled = reduced.matches ? 0 : clamp(scrollY / innerHeight);
+    if (reduced.matches) { floatTime = 60; drawSky(); return; }
+    if (!paused) floatTime += ms / 1000;
+    // Scroll position: 1.3 screens of diving, a rest at About, then 0.6 of gathering up (the CSS height is 330vh).
+    const screen = sky.offsetHeight;
+    const gone = -opening.getBoundingClientRect().top / screen;
+    const glide = 1 - Math.exp(-Math.max(now - glideAt, 8) / 90);
+    glideAt = now;
+    const settle = (from, to) => (Math.abs(to - from) < 0.0005 ? to : from + (to - from) * glide);
+    dive = settle(dive, clamp(gone / 1.3));
+    gather = settle(gather, clamp((gone - 1.7) / 0.6));
     moveEyes(now, dt);
-    const spin = angle - scrolled * 150;
-    const travel = -spin / PAIR;
-    const at = Math.round(travel);
-    helix.style.setProperty('--slide', (at - travel).toFixed(4));
-    helix.style.setProperty('--turn', `${((at * twist - spin) % 360).toFixed(2)}deg`);
-    fillHelix(at);
-    heroText.style.transform = scrolled ? `translate3d(0, ${(scrolled * innerHeight * 0.3).toFixed(1)}px, 0)` : '';
-    heroText.style.opacity = 1 - scrolled * 1.3;
-    if (heroSeen && !document.hidden) helixFrame = requestAnimationFrame(turnHelix);
+    const pointer = now - look.pointerAt < 4000 && !paused;
+    sway.x += ((pointer ? -look.toX : 0) - sway.x) * 0.04 * dt;
+    sway.y += ((pointer ? -look.toY : 0) - sway.y) * 0.04 * dt;
+    drawSky();
+    drawOpening();
+    if (heroSeen && !document.hidden) openingFrame = requestAnimationFrame(playOpening);
   }
-  const startHelix = () => { if (!helixFrame) { lastTime = performance.now(); helixFrame = requestAnimationFrame(turnHelix); } };
-  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (heroSeen) startHelix(); }).observe(hero);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && heroSeen) startHelix(); });
-  carousel.addEventListener('pointerdown', (e) => { dragX = e.clientX; speed = 0; carousel.setPointerCapture(e.pointerId); });
-  carousel.addEventListener('pointermove', (e) => {
-    if (dragX === null) return;
-    const turn = ((e.clientX - dragX) / spacing) * PAIR;
-    dragX = e.clientX;
-    angle += turn;
-    speed = clamp(turn, -12, 12);
-  });
-  ['pointerup', 'pointercancel'].forEach((t) => carousel.addEventListener(t, () => { dragX = null; }));
+  let glideAt = 0;
+  const startOpening = () => { if (!openingFrame) { lastTime = performance.now(); openingFrame = requestAnimationFrame(playOpening); } };
+  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (heroSeen) startOpening(); }).observe(opening);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && heroSeen) startOpening(); });
+  addEventListener('resize', () => { eyeAt = null; startOpening(); });
+  reduced.addEventListener('change', () => { clearOpening(); startOpening(); });
+  hero.addEventListener('focusin', () => { if (dive > 0.3) scrollTo({ top: 0, behavior: 'instant' }); });
+  const workTitle = $('#work-title');
+  new IntersectionObserver(([e], seen) => { if (e.isIntersecting) { workTitle.classList.add('seen'); seen.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(workTitle);
   drift.addEventListener('click', () => {
     paused = !paused;
     drift.setAttribute('aria-pressed', paused);
@@ -354,11 +381,25 @@
     if (shown !== target) requestStory();
   }
   const requestStory = () => { if (telling && !storyFrame) storyFrame = requestAnimationFrame(drawStory); };
+  // A new section announces itself with its name across the screen.
+  const chapterText = $('.story-chapter', story);
+  function chapter(type) {
+    if (chapterText.textContent === type) return;
+    chapterText.textContent = type;
+    chapterText.getAnimations().forEach((a) => a.cancel());
+    chapterText.animate([
+      { opacity: 0, transform: 'scale(1.35)', letterSpacing: '0.12em' },
+      { opacity: 1, transform: 'scale(1)', letterSpacing: '-0.04em', offset: 0.35 },
+      { opacity: 1, transform: 'scale(0.98)', letterSpacing: '-0.04em', offset: 0.65 },
+      { opacity: 0, transform: 'scale(0.9)', letterSpacing: '-0.04em' },
+    ], { duration: 1500, easing: 'ease-out' });
+  }
   function label(i) {
     if (i === labelled) return;
     labelled = i;
     const card = storyCards[i];
     const type = $('h3', groupOf(card)).textContent;
+    chapter(type);
     const event = $('.event', card).textContent;
     const text = $('.story-event', story);
     $('.story-type', story).textContent = type;
@@ -380,7 +421,7 @@
     telling = on;
     story.hidden = !on;
     work.classList.toggle('telling', on);
-    if (on) { labelled = -1; sizeStory(); }
+    if (on) { labelled = -1; chapterText.textContent = ''; sizeStory(); }
   }
   const storyTop = (i) => story.getBoundingClientRect().top + scrollY + innerHeight * STEP * i + 2;
   addEventListener('scroll', requestStory, { passive: true });
@@ -432,6 +473,27 @@
   filterButtons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
   if (!reduced.matches) { groups.forEach((g) => { g.hidden = true; }); tell(true); }
   reduced.addEventListener('change', () => applyFilter($('.filters [aria-pressed="true"]').dataset.filter));
+  // Clicks and arrow keys scroll to the next or previous photo, so the same transitions play.
+  let goal = null;
+  let goalTimer = 0;
+  function turnPage(by) {
+    const from = goal === null ? Math.round(shown) : goal;
+    const next = (from + by + slides.length) % slides.length;
+    goal = next;
+    clearTimeout(goalTimer);
+    goalTimer = setTimeout(() => { goal = null; }, 900);
+    scrollTo({ top: storyTop(next), behavior: Math.abs(next - from) > 1 ? 'instant' : 'smooth' });
+    $('#filter-status').textContent = `Photo ${next + 1} of ${slides.length}: ${$('img', storyCards[next]).alt}`;
+  }
+  $('.story-prev', story).addEventListener('click', () => turnPage(-1));
+  $('.story-next', story).addEventListener('click', () => turnPage(1));
+  addEventListener('keydown', (e) => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || !telling || $('.lightbox').open) return;
+    const r = story.getBoundingClientRect();
+    if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return;
+    e.preventDefault();
+    turnPage(e.key === 'ArrowLeft' ? -1 : 1);
+  });
   storyOpen.addEventListener('click', () => { if (storyCards[labelled]) open(storyCards[labelled]); });
 
   /* Lightbox */
