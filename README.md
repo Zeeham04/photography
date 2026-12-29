@@ -19,7 +19,7 @@ Both go in the `about` section of `index.html`. Copy one of the `<li>` lines the
 ## Add a photo
 
 1. Export a JPG about 1600 px on the long side, with location data removed, into `photos/`. For faster loading, also save a smaller copy with `-800` at the end of its name.
-2. In `index.html`, find the section for its type (Street, Travel, Sport, Stage or Portraits). Copy one `<li class="card">` block there, next to photos from the same event, and change the file names, `width`, `height`, `alt`, event name and notes. Give the notes a new `id` and use the same value in `aria-controls`.
+2. In `index.html`, find the section for its type (Sports, Portraits, Street or Event). Copy one `<li class="card">` block there, next to photos from the same event, and change the file names, `width`, `height`, `alt`, event name and notes. Give the notes a new `id` and use the same value in `aria-controls`.
 
 If you skip the smaller copy, point `src` at the full file and delete `srcset`.
 
