@@ -12,14 +12,14 @@ A static site in plain HTML, CSS and JavaScript. There is nothing to install or 
 
 `.nojekyll` is an empty file that tells GitHub Pages to serve these files as they are. Its name starts with a dot, so your computer may hide it. If it doesn't upload, choose **Add file > Create new file**, name it `.nojekyll` and commit.
 
-## Add clients or an email address
+## Change the About text or add an email address
 
-Both go in the `about` section of `index.html`. Copy one of the `<li>` lines there and change the text. An email link looks like `<li><a href="mailto:you@example.com">you@example.com</a></li>`. Anything you put there is public.
+The About text is in the `about` section near the top of `index.html`. Contact links are in the `<footer>` at the bottom. To add an email address, put `<a href="mailto:you@example.com">you@example.com</a>` next to the Instagram link. Anything you put there is public.
 
 ## Add a photo
 
 1. Export a JPG about 1600 px on the long side, with location data removed, into `photos/`. For faster loading, also save a smaller copy with `-800` at the end of its name.
-2. In `index.html`, find the section for its type (Sports, Portraits, Street or Event). Copy one `<li class="card">` block there, next to photos from the same event, and change the file names, `width`, `height`, `alt`, event name and notes. Give the notes a new `id` and use the same value in `aria-controls`.
+2. In `index.html`, find the section for its type (Sports, Event, Street or Portraits). Copy one `<li class="card">` block there, next to photos from the same event, and change the file names, `width`, `height`, `alt`, event name and notes. Give the notes a new `id` and use the same value in `aria-controls`.
 
 If you skip the smaller copy, point `src` at the full file and delete `srcset`.
 

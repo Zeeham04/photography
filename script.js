@@ -271,11 +271,7 @@
   const storyOpen = $('.story-open', story);
   const STEP = 0.7; // screens of scrolling per photo
   const HOLD = 0.34; // share of each step where the photo rests
-  // Take turns between the sections so neighbours always look different.
-  const bySection = groups.map((g) => $$('.card', g));
-  const storyCards = [];
-  const order = [...bySection].sort((a, b) => (groupOf(b[0]).dataset.type === 'street') - (groupOf(a[0]).dataset.type === 'street'));
-  for (let i = 0; i < Math.max(...order.map((l) => l.length)); i++) order.forEach((l) => { if (l[i]) storyCards.push(l[i]); });
+  const storyCards = [...cards]; // section by section, in page order
   const slides = storyCards.map((card) => {
     const el = document.createElement('div');
     el.className = 'slide';
@@ -422,8 +418,8 @@
     tell(asStory);
     layout();
     // Go back to the start of the photos if the page was scrolled past it.
-    const start = $('#work-title').getBoundingClientRect().bottom + scrollY;
-    if (scrollY > start) scrollTo({ top: start, behavior: 'instant' });
+    const start = $('#work-title').getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle($('.filters')).marginTop);
+    if (scrollY > start) scrollTo({ top: asStory ? storyTop(0) : start, behavior: 'instant' });
     if (animate) visible().forEach((c) => {
       const now = c.getBoundingClientRect();
       const old = before.get(c);

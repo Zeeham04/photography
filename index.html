@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="./style.css?v=c8f85751">
-<script src="./script.js?v=5279804c" defer></script>
+<link rel="stylesheet" href="./style.css?v=04f5f0f8">
+<script src="./script.js?v=bfa45b0a" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to photographs</a>
@@ -21,8 +21,8 @@
 
 <header class="hero">
   <nav aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#about">About</a>
+    <a href="#work">Work</a>
     <a href="https://www.instagram.com/zee.what.i.see/">Instagram</a>
   </nav>
   <div class="hero-text">
@@ -80,18 +80,23 @@
     </div></div>
   </div>
   <button type="button" class="drift" aria-pressed="false" aria-label="Pause the opening animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/></svg></button>
-  <a class="cue" href="#work" aria-label="Scroll to photographs"><span></span></a>
+  <a class="cue" href="#about" aria-label="Scroll to About"><span></span></a>
 </header>
 
 <main>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>Hey, I'm Zee, an up and coming photographer from Calgary. I shoot pretty much anything. Welcome to my portfolio. This is here to showcase my work as I continue my career in photography. I cannot wait for you to be taking this journey with me.</p>
+  </section>
+
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Photographs</h2>
     <div class="filters" role="group" aria-label="Filter photographs">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="sports" aria-pressed="false">Sports</button>
-      <button type="button" data-filter="portraits" aria-pressed="false">Portraits</button>
-      <button type="button" data-filter="street" aria-pressed="false">Street</button>
       <button type="button" data-filter="event" aria-pressed="false">Event</button>
+      <button type="button" data-filter="street" aria-pressed="false">Street</button>
+      <button type="button" data-filter="portraits" aria-pressed="false">Portraits</button>
     </div>
     <p class="visually-hidden" role="status" id="filter-status"></p>
     <div class="story" hidden>
@@ -103,7 +108,7 @@
           <p class="story-event"></p>
         </div>
         <p class="story-count"></p>
-        <a class="story-skip" href="#about">Skip to About</a>
+        <a class="story-skip" href="#top">Back to top</a>
       </div>
     </div>
     <section class="group" data-type="sports" aria-labelledby="type-sports">
@@ -303,19 +308,21 @@
         </li>
       </ul>
     </section>
-    <section class="group" data-type="portraits" aria-labelledby="type-portraits">
-      <h3 id="type-portraits">Portraits</h3>
+    <section class="group" data-type="event" aria-labelledby="type-event">
+      <h3 id="type-event">Event</h3>
       <ul class="grid" role="list">
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/thinker.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAACA//EACUQAAIBAwIFBQAAAAAAAAAAAAECAwAEERIhBRMiQZExUWHR8f/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGhEAAgIDAAAAAAAAAAAAAAAAABEBIRJCQ//aAAwDAQACEQMRAD8AM1lKqTSAHWoJIYZ+fWjWmqSHDgMAxJIHb9rut1NdvHBIx0lSgxtn2z5NFdGjuQoxoVSu3fepZWhKmJt35c7lQOlCRWuNuTIi4AAPnpH3VVUe0D0P/9k=" aria-label="Enlarge photo: A player in a yellow and black jersey with his hand to his chin">
-              <img src="./photos/thinker-800.jpg" srcset="./photos/thinker-800.jpg 904w, ./photos/thinker.jpg 1206w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1206" height="1600" loading="lazy" decoding="async" alt="A player in a yellow and black jersey with his hand to his chin">
+            <button class="frame" type="button" data-full="./photos/blue-stage.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFBv/EACMQAAEDAgUFAAAAAAAAAAAAAAEAAgMEEQUSITFCIkFxocH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBQb/xAAYEQEBAQEBAAAAAAAAAAAAAAACAARBEf/aAAwDAQACEQMRAD8AwzN08bKjg82HQ0hFXCHzSSFovr0kWHtT543U7gHFtzroey0WHST6VEj2WwWEBvy+orJHPmseAyjwhCkCTl//2Q==" aria-label="Enlarge photo: A performer faces the crowd in deep blue light">
+              <img src="./photos/blue-stage-800.jpg" srcset="./photos/blue-stage-800.jpg 795w, ./photos/blue-stage.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A performer faces the crowd in deep blue light">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-thinker"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-thinker"><div class="notes-body">
-              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-blue-stage"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-blue-stage"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 5600</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -323,16 +330,101 @@
         </li>
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/cap.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGB//EACQQAAEEAQMDBQAAAAAAAAAAAAEAAgMEBRESMRNBUQYhYXGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgAB/8QAFxEBAQEBAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AR5u8+zkmzRWHiHaCDtIDD4/FU0MrBLSa43I3PjYDJq3j5KzoOJ5JTHFhsklhhBHUhdw4ge3kdwssJdHLUToTfiGo7aIUr6fx1e1jupMzc7eQPpCPFj//2Q==" aria-label="Enlarge photo: Black and white profile of a man in a backwards cap">
-              <img src="./photos/cap-800.jpg" srcset="./photos/cap-800.jpg 800w, ./photos/cap.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="Black and white profile of a man in a backwards cap">
+            <button class="frame" type="button" data-full="./photos/singer.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFAv/EAB8QAAIDAAICAwAAAAAAAAAAAAECAAMRBCExcRSBof/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERIQP/2gAMAwEAAhEDEQA/AIVFvHTj2IyBwwOMjd/cj3p2Jnh0fIuK7mKT5z1+xdi2VnH0H3FVJXNrRnDdq7C6HGA6MVYSbG0knfJhCIXch//Z" aria-label="Enlarge photo: A singer in an orange top under a green-lit screen">
+              <img src="./photos/singer-800.jpg" srcset="./photos/singer-800.jpg 795w, ./photos/singer.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A singer in an orange top under a green-lit screen">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-cap"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-cap"><div class="notes-body">
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-singer"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-singer"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/2.2, 1/160s, ISO 800</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/red-crowd.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYA/8QAIBAAAgEEAgMBAAAAAAAAAAAAAQIDAAQREjFRBhMhQf/EABcBAAMBAAAAAAAAAAAAAAAAAAADBAX/xAAcEQACAgIDAAAAAAAAAAAAAAAAAgEDEhMhIkH/2gAMAwEAAhEDEQA/AJ+5eW8bZV+ngZ5ouUyK+COKesfXPcqQukZiOFJzz+ZoZ0CuyyOBqSoAPR6parjwadtmySl8asorv0NNscISADjByRUxIu7FmJLEkk9/a1ahJ7SRt4f/2Q==" aria-label="Enlarge photo: The audience in red light, seen past a singer&#x27;s long hair">
+              <img src="./photos/red-crowd-800.jpg" srcset="./photos/red-crowd-800.jpg 795w, ./photos/red-crowd.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="The audience in red light, seen past a singer&#x27;s long hair">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-crowd"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-red-crowd"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 4500</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/choir.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQGBf/EACEQAAICAgIBBQAAAAAAAAAAAAECAxEABQQSIRMxUmGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQP/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESIf/aAAwDAQACEQMRAD8Az9Ru+FBxliljk7AeSFvHY9tq15cszGQKygC1+sjwnpsCWY2SPzGu1w+CQLIom8IkU6UM+31jydlkoV8DhkiZepIKKxv3OGGEFP/Z" aria-label="Enlarge photo: The SASA Choir in a line across the stage under two screens">
+              <img src="./photos/choir-800.jpg" srcset="./photos/choir-800.jpg 800w, ./photos/choir.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="The SASA Choir in a line across the stage under two screens">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-choir"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-choir"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 800</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/flare.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQABBP/EACIQAAEEAQMFAQAAAAAAAAAAAAECAwQRAAUSExUhUWFxgf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQAxAhL/2gAMAwEAAhEDEQA/ACoeklzZRvdX5nPOQ2xIKVAjwKxGHK6ZFUvmtRBSKFfcF1KWl2QFk2VC8n5FkdMpHjtyoUrlF8TJUn0e+ZE02K/CjuONBSi2CTllhckbf//Z" aria-label="Enlarge photo: Two people on stage with a light flaring between them">
+              <img src="./photos/flare-800.jpg" srcset="./photos/flare-800.jpg 795w, ./photos/flare.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="Two people on stage with a light flaring between them">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-flare"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-flare"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 2500</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/blue-beam.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBv/EACMQAAEEAQMEAwAAAAAAAAAAAAEAAgMRBAUTIRIiMUFxkcH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBQb/xAAbEQADAAIDAAAAAAAAAAAAAAAAAQIRMQMSFP/aAAwDAQACEQMRAD8A4tgqrS2razLn7EVjaxoxGw1yeBZP0j8SLdthFEGyXccfKX0zGwp4XmVr3vDyB0i6b6/VpPXxxKqlloHplgrJXlsvcfJdd+1rDnkhY7oPkqUo96FWz//Z" aria-label="Enlarge photo: A performer in a leather jacket under a bright blue beam of light">
+              <img src="./photos/blue-beam-800.jpg" srcset="./photos/blue-beam-800.jpg 795w, ./photos/blue-beam.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A performer in a leather jacket under a bright blue beam of light">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-blue-beam"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-blue-beam"><div class="notes-body">
+              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 5600</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/trio.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIDAQX/xAAkEAACAgEDAgcAAAAAAAAAAAABAgMRAAQFQQYSEyEjMWFx4f/EABUBAQEAAAAAAAAAAAAAAAAAAAMC/8QAGREAAgMBAAAAAAAAAAAAAAAAAAERQUIh/9oADAMBAAIRAxEAPwBYt+1aIJJSjKY7C1R5s/PGbot41chbx4VJCqQe0m7Hv5ZLfIAkEY08SRhDRQACwDx+5V5WhjjEJKKFAqrqhhNKrLnhzervS3eRVvtKg0TzeLtGqkaGYtRJk5+hhhjYQOmf/9k=" aria-label="Enlarge photo: Three dancers hold the same pose and smile">
+              <img src="./photos/trio-800.jpg" srcset="./photos/trio-800.jpg 795w, ./photos/trio.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="Three dancers hold the same pose and smile">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-trio"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-trio"><div class="notes-body">
               <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
               <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 2200</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 1400</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -340,48 +432,16 @@
         </li>
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/red-braids.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAYCAwX/xAAkEAABBAEDAwUAAAAAAAAAAAABAAIDEQQFEiEiMVETQVJxof/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGREAAwEBAQAAAAAAAAAAAAAAAAECMRIh/9oADAMBAAIRAxEAPwDCjZIYXSMosJ6mkmqB4tROLXUINxdyRuLQ368qqOd/rGNvAIqvagbTFjabkS48cg209ocBfa1Hapeornl6LWMLnbfxJ/U7aVI52mwE1w2u3goQmrAUf//Z" aria-label="Enlarge photo: A woman with long red braids and a grey coat on a staircase">
-              <img src="./photos/red-braids-800.jpg" srcset="./photos/red-braids-800.jpg 800w, ./photos/red-braids.jpg 1067w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1067" height="1600" loading="lazy" decoding="async" alt="A woman with long red braids and a grey coat on a staircase">
+            <button class="frame" type="button" data-full="./photos/braids.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACQQAAIBBAECBwAAAAAAAAAAAAIDAQAEBRESE0EiMTJRYXGB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAZEQEBAAMBAAAAAAAAAAAAAAABAAIhQTH/2gAMAwEAAhEDEQA/AKfJZZWPTHOR6rJ4rHe9zNIVy/LLh19dnbyPhEQLhE+/al+fzizyE2wgBW7GDMNMJiR1r0/vemNu9VurpyYlopnf3QGCG5XI5RGQeb7pSz1xHy18zWoGms2cJ1sqKKrPKV5f/9k=" aria-label="Enlarge photo: A dancer bends low, long blonde braids swinging">
+              <img src="./photos/braids-800.jpg" srcset="./photos/braids-800.jpg 795w, ./photos/braids.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A dancer bends low, long blonde braids swinging">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-braids"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-red-braids"><div class="notes-body">
-              <p>A ColorStack team shoot, December 2026.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/2, 1/200s, ISO 1000</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/sideline.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQGAgX/xAAgEAACAgEEAwEAAAAAAAAAAAABAgMEABESIUETMVFh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAYEQEBAAMAAAAAAAAAAAAAAAABAAMRMf/aAAwDAQACEQMRAD8AlLm4WGjA0APJb2cYgoI8Pk3sQegMzbMliwKr7VaIkFh3jUdaZUVdBwNOUyV0Q3JJIvA/HyliJMan8wwyMnZb/9k=" aria-label="Enlarge photo: Profile of a player in a yellow and black jersey">
-              <img src="./photos/sideline-800.jpg" srcset="./photos/sideline-800.jpg 900w, ./photos/sideline.jpg 1200w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Profile of a player in a yellow and black jersey">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-sideline"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-sideline"><div class="notes-body">
-              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/behind-lens.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFBv/EACAQAAIBBAIDAQAAAAAAAAAAAAECAwAEBRESIRMxUZL/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABoRAAIDAQEAAAAAAAAAAAAAAAABAgMxIUH/2gAMAwEAAhEDEQA/AGrW9itHd35MeOgqDbHv5VB8gDDFLENrICRyGjWJZrmx8tnLHEXOj5NbJH3dPLm4RbRwyKyNGSOu9+qnlT6ujxsWMXzih8rbofTqoP6qfm7aO0y08EIIjU9AneqKKprxAT1n/9k=" aria-label="Enlarge photo: A photographer holds a camera up to his eye">
-              <img src="./photos/behind-lens-800.jpg" srcset="./photos/behind-lens-800.jpg 795w, ./photos/behind-lens.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A photographer holds a camera up to his eye">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-behind-lens"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-behind-lens"><div class="notes-body">
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-braids"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-braids"><div class="notes-body">
               <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
               <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/2.8, 1/60s, ISO 800</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 900</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -389,65 +449,16 @@
         </li>
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/exec-lineup.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBAwQG/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDAAQRBRMxBhIhIiNBcfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADAv/EABkRAQEAAwEAAAAAAAAAAAAAAAEAAhExIf/aAAwDAQACEQMRAD8AVXUstpI6KdtEj7kRuTnAIqLSO5mciCJWdpCnpJbAIP7Nb9Zs436ntbcFlEiLls5xzVt1vaBrhhglEgSHdHcuPIQgcfVEAhNxl8NtqccQWOPaA5Ujzn5orq7ILe2cN1MvuTIHbtOBk0UTl7ysxNX/2Q==" aria-label="Enlarge photo: The ColorStack exec team lined up in rows on wooden steps">
-              <img src="./photos/exec-lineup-800.jpg" srcset="./photos/exec-lineup-800.jpg 800w, ./photos/exec-lineup.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1067" loading="lazy" decoding="async" alt="The ColorStack exec team lined up in rows on wooden steps">
+            <button class="frame" type="button" data-full="./photos/warm-up.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACIQAAEEAQQCAwAAAAAAAAAAAAECAwQRAAUTITEGQSJR4f/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAEREkH/2gAMAwEAAhEDEQA/AN0PygPTHIk2OEutOKSRVih75we1WFHZL646SlaiBRHNGichS6XtTW47atx61C+xZ4x3qm2IcNoIpCQod8n5X+ZEL5Snjy4j7KXRDWAq+wPvDF7by0tIurIvgV7OGMsVH//Z" aria-label="Enlarge photo: Rows of dancers stretch their arms out together">
+              <img src="./photos/warm-up-800.jpg" srcset="./photos/warm-up-800.jpg 800w, ./photos/warm-up.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="Rows of dancers stretch their arms out together">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-exec-lineup"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-exec-lineup"><div class="notes-body">
-              <p>A ColorStack team shoot, December 2026.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/3.5, 1/200s, ISO 1600</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/stare.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAQX/xAAfEAACAgICAwEAAAAAAAAAAAABAgASAxEhMRNRYUH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABgRAAMBAQAAAAAAAAAAAAAAAAABETFC/9oADAMBAAIRAxEAPwDiMa8oQfRiWqFLMd7PQ9xq43Ncbgrvo6mZcdECOQWJ2fg/IqTghVkNqb+mT5D5Klu+RxCEnstYf//Z" aria-label="Enlarge photo: A player in a yellow jersey looks across from the huddle in low sun">
-              <img src="./photos/stare-800.jpg" srcset="./photos/stare-800.jpg 904w, ./photos/stare.jpg 1206w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1206" height="1600" loading="lazy" decoding="async" alt="A player in a yellow jersey looks across from the huddle in low sun">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-stare"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-stare"><div class="notes-body">
-              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/vest.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASABQDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAIGAQMEBf/EACMQAAIBAwQCAwEAAAAAAAAAAAECAAMEEQUSITETUUGisdH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBAL/xAAcEQACAQUBAAAAAAAAAAAAAAAAARECAxIT8CH/2gAMAwEAAhEDEQA/AM21k9C3apUUhUUszY69mbrDOwgN5WyfR4k9duymjVUpqz+QbWPW0e54GgXRo3G0ksCQRznA+ZLrTokoyaqgsFSm5bil9B/Inf5qT4ZWOD6BiBh0ieciVEAryMyoa8qrq96VUDFJSMDo8cxEotGLhcKfNGmT3sH5ERBFP//Z" aria-label="Enlarge photo: A man in a black waistcoat and tie sits on wooden steps with a coat over his shoulder">
-              <img src="./photos/vest-800.jpg" srcset="./photos/vest-800.jpg 800w, ./photos/vest.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1458" loading="lazy" decoding="async" alt="A man in a black waistcoat and tie sits on wooden steps with a coat over his shoulder">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-vest"><span class="event">Career panel</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-vest"><div class="notes-body">
-              <p>Portraits from a career panel evening, November 2026.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/2, 1/200s, ISO 1600</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/dog-tag.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQBBQb/xAAkEAACAQMCBgMAAAAAAAAAAAABAgQAAxESIQUGMUFxwSRCYf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABoRAAMAAwEAAAAAAAAAAAAAAAABAjFR8JH/2gAMAwEAAhEDEQA/AGIXN9yUo+PqvKurC5AwAf2mrPHJUxTcsQQRn7MR681lLyPBWbHjspCspYd1G+wPmohibPVmjzGtopAOu5pJON6LiclVMY4k2mJKRQACLZ6b9DVILjW4lkIcatTHHc5x6oorSe8A8ds//9k=" aria-label="Enlarge photo: A man in a dark T-shirt and dog tag looks to the side">
-              <img src="./photos/dog-tag-800.jpg" srcset="./photos/dog-tag-800.jpg 795w, ./photos/dog-tag.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A man in a dark T-shirt and dog tag looks to the side">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-dog-tag"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-dog-tag"><div class="notes-body">
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-warm-up"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-warm-up"><div class="notes-body">
               <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
               <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 2800</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 1100</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -455,31 +466,16 @@
         </li>
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/look-away.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQBAgX/xAAkEAACAQQABQUAAAAAAAAAAAABAgMABBEhEhMiUZExMkFh0f/EABYBAQEBAAAAAAAAAAAAAAAAAAIDBP/EABgRAQADAQAAAAAAAAAAAAAAAAEAAhEy/9oADAMBAAIRAxEAPwDNuUtpZEPLKaY6Hv8As1Wa2jng1j1wQOk6qbIvcXMMju7RAEHAGR8+KdvF5MyCNSVIPGe7a/az2sFsIw02EESJcoyLwliAcdqYuyTIqnYA15ooqD0RnM//2Q==" aria-label="Enlarge photo: A player in a yellow and black jersey looks off to the side">
-              <img src="./photos/look-away-800.jpg" srcset="./photos/look-away-800.jpg 900w, ./photos/look-away.jpg 1200w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1200" height="1600" loading="lazy" decoding="async" alt="A player in a yellow and black jersey looks off to the side">
+            <button class="frame" type="button" data-full="./photos/bbsa-speaker.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUGBP/EACQQAAICAQQBBAMAAAAAAAAAAAECAAMEBRESITEGExQiFUFR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQIA/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECMWERIf/aAAwDAQACEQMRAD8AsUJiYi1W3rWlan7EnodGdD0Y5u39pNpk79coycXiysnGzpT3yAlVtfTHx192htlAHJmHciHllywvH4K7cqV32/kTPfn0cBlxnIPghhEzWm6Y7LRKNQtqVeSV2/UMTLfq5VXS8N0UJu3hR14iIoDs9LU1WaJUz1qx5N2Rv+4iIOykf//Z" aria-label="Enlarge photo: A speaker with a microphone in front of a BBSA slide">
+              <img src="./photos/bbsa-speaker-800.jpg" srcset="./photos/bbsa-speaker-800.jpg 800w, ./photos/bbsa-speaker.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1578" loading="lazy" decoding="async" alt="A speaker with a microphone in front of a BBSA slide">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-look-away"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-look-away"><div class="notes-body">
-              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/exec-four.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQADBP/EACYQAAEEAQMDBAMAAAAAAAAAAAECAwQRAAUSIRNRcTEyQaGiwfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQEBAAMAAAAAAAAAAAAAAAECABEhMf/aAAwDAQACEQMRAD8Aymvx9Mmx2HEFR27lbRdJ/rxN5GmiMy8gMFb4JRdWCB89uePOC68ylWpPKob1FLFkegKRz55w+VpqYy30JcJ6RVZr3AbTX5fWTzAmobRzsCPHnRuuptlKyohQPcGss59AluMQC2KUAuxY7gH95YVQj05Cjjzf/9k=" aria-label="Enlarge photo: Four ColorStack execs in black pose on wooden steps, one on the phone">
-              <img src="./photos/exec-four-800.jpg" srcset="./photos/exec-four-800.jpg 800w, ./photos/exec-four.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Four ColorStack execs in black pose on wooden steps, one on the phone">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-exec-four"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-exec-four"><div class="notes-body">
-              <p>A ColorStack team shoot, December 2026.</p>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-bbsa-speaker"><span class="event">BBSA career panel</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-bbsa-speaker"><div class="notes-body">
+              <p>A BBSA career panel, November 2026.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D800</dd></div>
               <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/2.8, 1/200s, ISO 1600</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 560</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -487,16 +483,33 @@
         </li>
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/red-jersey.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACMQAAICAgEEAgMAAAAAAAAAAAECAwQAEQUGEiExE0EiUZH/xAAVAQEBAAAAAAAAAAAAAAAAAAAEA//EABkRAAMBAQEAAAAAAAAAAAAAAAABAjESMv/aAAwDAQACEQMRAD8AYX4U4mg01WGNnU6/L0P55zbx7i3Uilki+ORkDMoOwCcRdUvFVdbCzuZZdhULaCAD2Nfe8b8G8Ffia2nLF4wzHY1s+9YV4K4SlUQ/VFqaxYrmVu4rGdeNfeUXA3pV4asnahCpobB/eGGXvwg06f/Z" aria-label="Enlarge photo: A dancer in a red jersey stands with his arms crossed in front of him">
-              <img src="./photos/red-jersey-800.jpg" srcset="./photos/red-jersey-800.jpg 795w, ./photos/red-jersey.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A dancer in a red jersey stands with his arms crossed in front of him">
+            <button class="frame" type="button" data-full="./photos/games-night.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAG/8QAIxAAAgICAgIBBQAAAAAAAAAAAQIDBAARBSESgSIxUVJhwf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABoRAQEAAgMAAAAAAAAAAAAAAAEAETECEiH/2gAMAwEAAhEDEQA/AGTvRShFJLCpCxgnY2T1ia8HEyV1L10+Q2PjmAE0tlTuVwRCASW2D4/r0Mbx3PWa9OZEVfBUCoPxOuz7PeEM+T5HXCm53L1I0vuK4Cx6Gh1lg4bFm5Es8soZmA+q/br+b95Zm7qX/9k=" aria-label="Enlarge photo: A host with a microphone in front of a games night slide">
+              <img src="./photos/games-night-800.jpg" srcset="./photos/games-night-800.jpg 800w, ./photos/games-night.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="A host with a microphone in front of a games night slide">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-jersey"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-red-jersey"><div class="notes-body">
-              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-games-night"><span class="event">SSA games night</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-games-night"><div class="notes-body">
+              <p>A games night hosted by SSA, September 2026.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 450</dd></div>
+              <div><dt>Lens</dt><dd>18-55mm f/3.5-5.6</dd></div>
+              <div><dt>Settings</dt><dd>35mm, f/4.5, 1/60s, ISO 320</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/filming.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFAv/EACMQAAIABgIBBQAAAAAAAAAAAAECAAMEBREhEhMxMkFRcZH/xAAWAQEBAQAAAAAAAAAAAAAAAAADAgT/xAAbEQACAwADAAAAAAAAAAAAAAABAgADERMhIv/aAAwDAQACEQMRAD8AkU97r5jOj1BHbs60D9RitVKmpZjNJnADmcY5RasdLTz7WgmyEfBOyN/sT7lIWXcnKHACAAfHvGCu9XsKAYRGZSF2JtQumF6nfXkGCF5t3mu+eAGNeowQg5s7k+Z//9k=" aria-label="Enlarge photo: A supporter with long braids films a celebrating player on their phone">
+              <img src="./photos/filming-800.jpg" srcset="./photos/filming-800.jpg 800w, ./photos/filming.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="A supporter with long braids films a celebrating player on their phone">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-filming"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-filming"><div class="notes-body">
+              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>70-300mm f/4-5.6</dd></div>
+              <div><dt>Settings</dt><dd>70mm, f/4.5, 1/1250s, ISO 1250</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -713,208 +726,200 @@
         </li>
       </ul>
     </section>
-    <section class="group" data-type="event" aria-labelledby="type-event">
-      <h3 id="type-event">Event</h3>
+    <section class="group" data-type="portraits" aria-labelledby="type-portraits">
+      <h3 id="type-portraits">Portraits</h3>
       <ul class="grid" role="list">
         <li class="card">
           <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/blue-stage.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFBv/EACMQAAEDAgUFAAAAAAAAAAAAAAEAAgMEEQUSITFCIkFxocH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBQb/xAAYEQEBAQEBAAAAAAAAAAAAAAACAARBEf/aAAwDAQACEQMRAD8AwzN08bKjg82HQ0hFXCHzSSFovr0kWHtT543U7gHFtzroey0WHST6VEj2WwWEBvy+orJHPmseAyjwhCkCTl//2Q==" aria-label="Enlarge photo: A performer faces the crowd in deep blue light">
-              <img src="./photos/blue-stage-800.jpg" srcset="./photos/blue-stage-800.jpg 795w, ./photos/blue-stage.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A performer faces the crowd in deep blue light">
+            <button class="frame" type="button" data-full="./photos/thinker.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAACA//EACUQAAIBAwIFBQAAAAAAAAAAAAECAwAEERIhBRMiQZExUWHR8f/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGhEAAgIDAAAAAAAAAAAAAAAAABEBIRJCQ//aAAwDAQACEQMRAD8AM1lKqTSAHWoJIYZ+fWjWmqSHDgMAxJIHb9rut1NdvHBIx0lSgxtn2z5NFdGjuQoxoVSu3fepZWhKmJt35c7lQOlCRWuNuTIi4AAPnpH3VVUe0D0P/9k=" aria-label="Enlarge photo: A player in a yellow and black jersey with his hand to his chin">
+              <img src="./photos/thinker-800.jpg" srcset="./photos/thinker-800.jpg 904w, ./photos/thinker.jpg 1206w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1206" height="1600" loading="lazy" decoding="async" alt="A player in a yellow and black jersey with his hand to his chin">
             </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-blue-stage"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-blue-stage"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 5600</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/singer.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFAv/EAB8QAAIDAAICAwAAAAAAAAAAAAECAAMRBCExcRSBof/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERIQP/2gAMAwEAAhEDEQA/AIVFvHTj2IyBwwOMjd/cj3p2Jnh0fIuK7mKT5z1+xdi2VnH0H3FVJXNrRnDdq7C6HGA6MVYSbG0knfJhCIXch//Z" aria-label="Enlarge photo: A singer in an orange top under a green-lit screen">
-              <img src="./photos/singer-800.jpg" srcset="./photos/singer-800.jpg 795w, ./photos/singer.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A singer in an orange top under a green-lit screen">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-singer"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-singer"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/2.2, 1/160s, ISO 800</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/red-crowd.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYA/8QAIBAAAgEEAgMBAAAAAAAAAAAAAQIDAAQREjFRBhMhQf/EABcBAAMBAAAAAAAAAAAAAAAAAAADBAX/xAAcEQACAgIDAAAAAAAAAAAAAAAAAgEDEhMhIkH/2gAMAwEAAhEDEQA/AJ+5eW8bZV+ngZ5ouUyK+COKesfXPcqQukZiOFJzz+ZoZ0CuyyOBqSoAPR6parjwadtmySl8asorv0NNscISADjByRUxIu7FmJLEkk9/a1ahJ7SRt4f/2Q==" aria-label="Enlarge photo: The audience in red light, seen past a singer&#x27;s long hair">
-              <img src="./photos/red-crowd-800.jpg" srcset="./photos/red-crowd-800.jpg 795w, ./photos/red-crowd.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="The audience in red light, seen past a singer&#x27;s long hair">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-crowd"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-red-crowd"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 4500</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/choir.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQGBf/EACEQAAICAgIBBQAAAAAAAAAAAAECAxEABQQSIRMxUmGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQP/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESIf/aAAwDAQACEQMRAD8Az9Ru+FBxliljk7AeSFvHY9tq15cszGQKygC1+sjwnpsCWY2SPzGu1w+CQLIom8IkU6UM+31jydlkoV8DhkiZepIKKxv3OGGEFP/Z" aria-label="Enlarge photo: The SASA Choir in a line across the stage under two screens">
-              <img src="./photos/choir-800.jpg" srcset="./photos/choir-800.jpg 800w, ./photos/choir.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="The SASA Choir in a line across the stage under two screens">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-choir"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-choir"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 800</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/flare.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQABBP/EACIQAAEEAQMFAQAAAAAAAAAAAAECAwQRAAUSExUhUWFxgf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQAxAhL/2gAMAwEAAhEDEQA/ACoeklzZRvdX5nPOQ2xIKVAjwKxGHK6ZFUvmtRBSKFfcF1KWl2QFk2VC8n5FkdMpHjtyoUrlF8TJUn0e+ZE02K/CjuONBSi2CTllhckbf//Z" aria-label="Enlarge photo: Two people on stage with a light flaring between them">
-              <img src="./photos/flare-800.jpg" srcset="./photos/flare-800.jpg 795w, ./photos/flare.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="Two people on stage with a light flaring between them">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-flare"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-flare"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/250s, ISO 2500</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/blue-beam.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBv/EACMQAAEEAQMEAwAAAAAAAAAAAAEAAgMRBAUTIRIiMUFxkcH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBQb/xAAbEQADAAIDAAAAAAAAAAAAAAAAAQIRMQMSFP/aAAwDAQACEQMRAD8A4tgqrS2razLn7EVjaxoxGw1yeBZP0j8SLdthFEGyXccfKX0zGwp4XmVr3vDyB0i6b6/VpPXxxKqlloHplgrJXlsvcfJdd+1rDnkhY7oPkqUo96FWz//Z" aria-label="Enlarge photo: A performer in a leather jacket under a bright blue beam of light">
-              <img src="./photos/blue-beam-800.jpg" srcset="./photos/blue-beam-800.jpg 795w, ./photos/blue-beam.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A performer in a leather jacket under a bright blue beam of light">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-blue-beam"><span class="event">SASA Talent Show</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-blue-beam"><div class="notes-body">
-              <p>The SASA Talent Show, November 2026, photographed in whatever light the stage gave.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 5600</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/trio.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIDAQX/xAAkEAACAgEDAgcAAAAAAAAAAAABAgMRAAQFQQYSEyEjMWFx4f/EABUBAQEAAAAAAAAAAAAAAAAAAAMC/8QAGREAAgMBAAAAAAAAAAAAAAAAAAERQUIh/9oADAMBAAIRAxEAPwBYt+1aIJJSjKY7C1R5s/PGbot41chbx4VJCqQe0m7Hv5ZLfIAkEY08SRhDRQACwDx+5V5WhjjEJKKFAqrqhhNKrLnhzervS3eRVvtKg0TzeLtGqkaGYtRJk5+hhhjYQOmf/9k=" aria-label="Enlarge photo: Three dancers hold the same pose and smile">
-              <img src="./photos/trio-800.jpg" srcset="./photos/trio-800.jpg 795w, ./photos/trio.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="Three dancers hold the same pose and smile">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-trio"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-trio"><div class="notes-body">
-              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 1400</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/braids.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACQQAAIBBAECBwAAAAAAAAAAAAIDAQAEBRESE0EiMTJRYXGB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAZEQEBAAMBAAAAAAAAAAAAAAABAAIhQTH/2gAMAwEAAhEDEQA/AKfJZZWPTHOR6rJ4rHe9zNIVy/LLh19dnbyPhEQLhE+/al+fzizyE2wgBW7GDMNMJiR1r0/vemNu9VurpyYlopnf3QGCG5XI5RGQeb7pSz1xHy18zWoGms2cJ1sqKKrPKV5f/9k=" aria-label="Enlarge photo: A dancer bends low, long blonde braids swinging">
-              <img src="./photos/braids-800.jpg" srcset="./photos/braids-800.jpg 795w, ./photos/braids.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A dancer bends low, long blonde braids swinging">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-braids"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-braids"><div class="notes-body">
-              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 900</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/warm-up.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACIQAAEEAQQCAwAAAAAAAAAAAAECAwQRAAUTITEGQSJR4f/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAEREkH/2gAMAwEAAhEDEQA/AN0PygPTHIk2OEutOKSRVih75we1WFHZL646SlaiBRHNGichS6XtTW47atx61C+xZ4x3qm2IcNoIpCQod8n5X+ZEL5Snjy4j7KXRDWAq+wPvDF7by0tIurIvgV7OGMsVH//Z" aria-label="Enlarge photo: Rows of dancers stretch their arms out together">
-              <img src="./photos/warm-up-800.jpg" srcset="./photos/warm-up-800.jpg 800w, ./photos/warm-up.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="Rows of dancers stretch their arms out together">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-warm-up"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-warm-up"><div class="notes-body">
-              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 1100</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/bbsa-speaker.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUGBP/EACQQAAICAQQBBAMAAAAAAAAAAAECAAMEBRESITEGExQiFUFR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQIA/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECMWERIf/aAAwDAQACEQMRAD8AsUJiYi1W3rWlan7EnodGdD0Y5u39pNpk79coycXiysnGzpT3yAlVtfTHx192htlAHJmHciHllywvH4K7cqV32/kTPfn0cBlxnIPghhEzWm6Y7LRKNQtqVeSV2/UMTLfq5VXS8N0UJu3hR14iIoDs9LU1WaJUz1qx5N2Rv+4iIOykf//Z" aria-label="Enlarge photo: A speaker with a microphone in front of a BBSA slide">
-              <img src="./photos/bbsa-speaker-800.jpg" srcset="./photos/bbsa-speaker-800.jpg 800w, ./photos/bbsa-speaker.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1578" loading="lazy" decoding="async" alt="A speaker with a microphone in front of a BBSA slide">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-bbsa-speaker"><span class="event">BBSA career panel</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-bbsa-speaker"><div class="notes-body">
-              <p>A BBSA career panel, November 2026.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
-              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
-              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/160s, ISO 560</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/games-night.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAG/8QAIxAAAgICAgIBBQAAAAAAAAAAAQIDBAARBSESgSIxUVJhwf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABoRAQEAAgMAAAAAAAAAAAAAAAEAETECEiH/2gAMAwEAAhEDEQA/AGTvRShFJLCpCxgnY2T1ia8HEyV1L10+Q2PjmAE0tlTuVwRCASW2D4/r0Mbx3PWa9OZEVfBUCoPxOuz7PeEM+T5HXCm53L1I0vuK4Cx6Gh1lg4bFm5Es8soZmA+q/br+b95Zm7qX/9k=" aria-label="Enlarge photo: A host with a microphone in front of a games night slide">
-              <img src="./photos/games-night-800.jpg" srcset="./photos/games-night-800.jpg 800w, ./photos/games-night.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="A host with a microphone in front of a games night slide">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-games-night"><span class="event">SSA games night</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-games-night"><div class="notes-body">
-              <p>A games night hosted by SSA, September 2026.</p>
-              <dl>
-              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>18-55mm f/3.5-5.6</dd></div>
-              <div><dt>Settings</dt><dd>35mm, f/4.5, 1/60s, ISO 320</dd></div>
-              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
-              </dl>
-            </div></div>
-          </article>
-        </li>
-        <li class="card">
-          <article class="card-inner">
-            <button class="frame" type="button" data-full="./photos/filming.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFAv/EACMQAAIABgIBBQAAAAAAAAAAAAECAAMEBREhEhMxMkFRcZH/xAAWAQEBAQAAAAAAAAAAAAAAAAADAgT/xAAbEQACAwADAAAAAAAAAAAAAAABAgADERMhIv/aAAwDAQACEQMRAD8AkU97r5jOj1BHbs60D9RitVKmpZjNJnADmcY5RasdLTz7WgmyEfBOyN/sT7lIWXcnKHACAAfHvGCu9XsKAYRGZSF2JtQumF6nfXkGCF5t3mu+eAGNeowQg5s7k+Z//9k=" aria-label="Enlarge photo: A supporter with long braids films a celebrating player on their phone">
-              <img src="./photos/filming-800.jpg" srcset="./photos/filming-800.jpg 800w, ./photos/filming.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="A supporter with long braids films a celebrating player on their phone">
-            </button>
-            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-filming"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
-            <div class="notes" id="notes-filming"><div class="notes-body">
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-thinker"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-thinker"><div class="notes-body">
               <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
               <dl>
               <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
-              <div><dt>Lens</dt><dd>70-300mm f/4-5.6</dd></div>
-              <div><dt>Settings</dt><dd>70mm, f/4.5, 1/1250s, ISO 1250</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/cap.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGB//EACQQAAEEAQMDBQAAAAAAAAAAAAEAAgMEBRESMRNBUQYhYXGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgAB/8QAFxEBAQEBAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AR5u8+zkmzRWHiHaCDtIDD4/FU0MrBLSa43I3PjYDJq3j5KzoOJ5JTHFhsklhhBHUhdw4ge3kdwssJdHLUToTfiGo7aIUr6fx1e1jupMzc7eQPpCPFj//2Q==" aria-label="Enlarge photo: Black and white profile of a man in a backwards cap">
+              <img src="./photos/cap-800.jpg" srcset="./photos/cap-800.jpg 800w, ./photos/cap.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1060" loading="lazy" decoding="async" alt="Black and white profile of a man in a backwards cap">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-cap"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-cap"><div class="notes-body">
+              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 2200</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/red-braids.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAYCAwX/xAAkEAABBAEDAwUAAAAAAAAAAAABAAIDEQQFEiEiMVETQVJxof/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGREAAwEBAQAAAAAAAAAAAAAAAAECMRIh/9oADAMBAAIRAxEAPwDCjZIYXSMosJ6mkmqB4tROLXUINxdyRuLQ368qqOd/rGNvAIqvagbTFjabkS48cg209ocBfa1Hapeornl6LWMLnbfxJ/U7aVI52mwE1w2u3goQmrAUf//Z" aria-label="Enlarge photo: A woman with long red braids and a grey coat on a staircase">
+              <img src="./photos/red-braids-800.jpg" srcset="./photos/red-braids-800.jpg 800w, ./photos/red-braids.jpg 1067w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1067" height="1600" loading="lazy" decoding="async" alt="A woman with long red braids and a grey coat on a staircase">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-braids"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-red-braids"><div class="notes-body">
+              <p>A ColorStack team shoot, December 2026.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/2, 1/200s, ISO 1000</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/sideline.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQGAgX/xAAgEAACAgEEAwEAAAAAAAAAAAABAgMEABESIUETMVFh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAYEQEBAAMAAAAAAAAAAAAAAAABAAMRMf/aAAwDAQACEQMRAD8AlLm4WGjA0APJb2cYgoI8Pk3sQegMzbMliwKr7VaIkFh3jUdaZUVdBwNOUyV0Q3JJIvA/HyliJMan8wwyMnZb/9k=" aria-label="Enlarge photo: Profile of a player in a yellow and black jersey">
+              <img src="./photos/sideline-800.jpg" srcset="./photos/sideline-800.jpg 900w, ./photos/sideline.jpg 1200w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Profile of a player in a yellow and black jersey">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-sideline"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-sideline"><div class="notes-body">
+              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/behind-lens.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFBv/EACAQAAIBBAIDAQAAAAAAAAAAAAECAwAEBRESIRMxUZL/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABoRAAIDAQEAAAAAAAAAAAAAAAABAgMxIUH/2gAMAwEAAhEDEQA/AGrW9itHd35MeOgqDbHv5VB8gDDFLENrICRyGjWJZrmx8tnLHEXOj5NbJH3dPLm4RbRwyKyNGSOu9+qnlT6ujxsWMXzih8rbofTqoP6qfm7aO0y08EIIjU9AneqKKprxAT1n/9k=" aria-label="Enlarge photo: A photographer holds a camera up to his eye">
+              <img src="./photos/behind-lens-800.jpg" srcset="./photos/behind-lens-800.jpg 795w, ./photos/behind-lens.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A photographer holds a camera up to his eye">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-behind-lens"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-behind-lens"><div class="notes-body">
+              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/2.8, 1/60s, ISO 800</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/exec-lineup.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBAwQG/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDAAQRBRMxBhIhIiNBcfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADAv/EABkRAQEAAwEAAAAAAAAAAAAAAAEAAhExIf/aAAwDAQACEQMRAD8AVXUstpI6KdtEj7kRuTnAIqLSO5mciCJWdpCnpJbAIP7Nb9Zs436ntbcFlEiLls5xzVt1vaBrhhglEgSHdHcuPIQgcfVEAhNxl8NtqccQWOPaA5Ujzn5orq7ILe2cN1MvuTIHbtOBk0UTl7ysxNX/2Q==" aria-label="Enlarge photo: The ColorStack exec team lined up in rows on wooden steps">
+              <img src="./photos/exec-lineup-800.jpg" srcset="./photos/exec-lineup-800.jpg 800w, ./photos/exec-lineup.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1067" loading="lazy" decoding="async" alt="The ColorStack exec team lined up in rows on wooden steps">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-exec-lineup"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-exec-lineup"><div class="notes-body">
+              <p>A ColorStack team shoot, December 2026.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/3.5, 1/200s, ISO 1600</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/stare.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAQX/xAAfEAACAgICAwEAAAAAAAAAAAABAgASAxEhMRNRYUH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABgRAAMBAQAAAAAAAAAAAAAAAAABETFC/9oADAMBAAIRAxEAPwDiMa8oQfRiWqFLMd7PQ9xq43Ncbgrvo6mZcdECOQWJ2fg/IqTghVkNqb+mT5D5Klu+RxCEnstYf//Z" aria-label="Enlarge photo: A player in a yellow jersey looks across from the huddle in low sun">
+              <img src="./photos/stare-800.jpg" srcset="./photos/stare-800.jpg 904w, ./photos/stare.jpg 1206w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1206" height="1600" loading="lazy" decoding="async" alt="A player in a yellow jersey looks across from the huddle in low sun">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-stare"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-stare"><div class="notes-body">
+              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/vest.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASABQDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAIGAQMEBf/EACMQAAIBAwQCAwEAAAAAAAAAAAECAAMEEQUSITETUUGisdH/xAAWAQEBAQAAAAAAAAAAAAAAAAADBAL/xAAcEQACAQUBAAAAAAAAAAAAAAAAARECAxIT8CH/2gAMAwEAAhEDEQA/AM21k9C3apUUhUUszY69mbrDOwgN5WyfR4k9duymjVUpqz+QbWPW0e54GgXRo3G0ksCQRznA+ZLrTokoyaqgsFSm5bil9B/Inf5qT4ZWOD6BiBh0ieciVEAryMyoa8qrq96VUDFJSMDo8cxEotGLhcKfNGmT3sH5ERBFP//Z" aria-label="Enlarge photo: A man in a black waistcoat and tie sits on wooden steps with a coat over his shoulder">
+              <img src="./photos/vest-800.jpg" srcset="./photos/vest-800.jpg 800w, ./photos/vest.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1458" loading="lazy" decoding="async" alt="A man in a black waistcoat and tie sits on wooden steps with a coat over his shoulder">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-vest"><span class="event">Career panel</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-vest"><div class="notes-body">
+              <p>Portraits from a career panel evening, November 2026.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/2, 1/200s, ISO 1600</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/dog-tag.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQBBQb/xAAkEAACAQMCBgMAAAAAAAAAAAABAgQAAxESIQUGMUFxwSRCYf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABoRAAMAAwEAAAAAAAAAAAAAAAABAjFR8JH/2gAMAwEAAhEDEQA/AGIXN9yUo+PqvKurC5AwAf2mrPHJUxTcsQQRn7MR681lLyPBWbHjspCspYd1G+wPmohibPVmjzGtopAOu5pJON6LiclVMY4k2mJKRQACLZ6b9DVILjW4lkIcatTHHc5x6oorSe8A8ds//9k=" aria-label="Enlarge photo: A man in a dark T-shirt and dog tag looks to the side">
+              <img src="./photos/dog-tag-800.jpg" srcset="./photos/dog-tag-800.jpg 795w, ./photos/dog-tag.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A man in a dark T-shirt and dog tag looks to the side">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-dog-tag"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-dog-tag"><div class="notes-body">
+              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 2800</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/look-away.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA8DASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQBAgX/xAAkEAACAQQABQUAAAAAAAAAAAABAgMABBEhEhMiUZExMkFh0f/EABYBAQEBAAAAAAAAAAAAAAAAAAIDBP/EABgRAQADAQAAAAAAAAAAAAAAAAEAAhEy/9oADAMBAAIRAxEAPwDNuUtpZEPLKaY6Hv8As1Wa2jng1j1wQOk6qbIvcXMMju7RAEHAGR8+KdvF5MyCNSVIPGe7a/az2sFsIw02EESJcoyLwliAcdqYuyTIqnYA15ooqD0RnM//2Q==" aria-label="Enlarge photo: A player in a yellow and black jersey looks off to the side">
+              <img src="./photos/look-away-800.jpg" srcset="./photos/look-away-800.jpg 900w, ./photos/look-away.jpg 1200w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1200" height="1600" loading="lazy" decoding="async" alt="A player in a yellow and black jersey looks off to the side">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-look-away"><span class="event">Campus soccer</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-look-away"><div class="notes-body">
+              <p>A campus soccer match in September 2026 with a penalty shootout and a pitch full of people.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/exec-four.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQADBP/EACYQAAEEAQMDBAMAAAAAAAAAAAECAwQRAAUSIRNRcTEyQaGiwfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQEBAAMAAAAAAAAAAAAAAAECABEhMf/aAAwDAQACEQMRAD8Aymvx9Mmx2HEFR27lbRdJ/rxN5GmiMy8gMFb4JRdWCB89uePOC68ylWpPKob1FLFkegKRz55w+VpqYy30JcJ6RVZr3AbTX5fWTzAmobRzsCPHnRuuptlKyohQPcGss59AluMQC2KUAuxY7gH95YVQj05Cjjzf/9k=" aria-label="Enlarge photo: Four ColorStack execs in black pose on wooden steps, one on the phone">
+              <img src="./photos/exec-four-800.jpg" srcset="./photos/exec-four-800.jpg 800w, ./photos/exec-four.jpg 1600w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Four ColorStack execs in black pose on wooden steps, one on the phone">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-exec-four"><span class="event">ColorStack</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-exec-four"><div class="notes-body">
+              <p>A ColorStack team shoot, December 2026.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D800</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/2.8, 1/200s, ISO 1600</dd></div>
+              <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
+              </dl>
+            </div></div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <button class="frame" type="button" data-full="./photos/red-jersey.jpg" data-tiny="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAUAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACMQAAICAgEEAgMAAAAAAAAAAAECAwQAEQUGEiExE0EiUZH/xAAVAQEBAAAAAAAAAAAAAAAAAAAEA//EABkRAAMBAQEAAAAAAAAAAAAAAAABAjESMv/aAAwDAQACEQMRAD8AYX4U4mg01WGNnU6/L0P55zbx7i3Uilki+ORkDMoOwCcRdUvFVdbCzuZZdhULaCAD2Nfe8b8G8Ffia2nLF4wzHY1s+9YV4K4SlUQ/VFqaxYrmVu4rGdeNfeUXA3pV4asnahCpobB/eGGXvwg06f/Z" aria-label="Enlarge photo: A dancer in a red jersey stands with his arms crossed in front of him">
+              <img src="./photos/red-jersey-800.jpg" srcset="./photos/red-jersey-800.jpg 795w, ./photos/red-jersey.jpg 1060w" sizes="(min-width: 1024px) 36vw, (min-width: 640px) 48vw, 94vw" width="1060" height="1600" loading="lazy" decoding="async" alt="A dancer in a red jersey stands with his arms crossed in front of him">
+            </button>
+            <button class="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-red-jersey"><span class="event">SASA dance session</span><span class="notes-label">Notes</span></button>
+            <div class="notes" id="notes-red-jersey"><div class="notes-body">
+              <p>A SASA dance session, October 2026. Movement first, then the people between songs.</p>
+              <dl>
+              <div><dt>Camera</dt><dd>Nikon D7000</dd></div>
+              <div><dt>Lens</dt><dd>50mm f/1.8</dd></div>
+              <div><dt>Settings</dt><dd>50mm, f/1.8, 1/200s, ISO 450</dd></div>
               <div><dt>Location</dt><dd>Calgary, Canada</dd></div>
               </dl>
             </div></div>
@@ -923,31 +928,9 @@
       </ul>
     </section>
   </section>
-
-  <section id="about" aria-labelledby="about-title">
-    <div class="statement">
-      <h2 id="about-title">About</h2>
-      <p class="lead">I'm Zee, a student photographer in Calgary. I shoot street, sport, campus events and the people at them.</p>
-      <p>These photographs were made on a Nikon Z50, D800 and D7000. I'm moving into video, short films and concerts next.</p>
-    </div>
-    <div class="contact">
-      <h3>Photographed</h3>
-      <ul role="list">
-        <li>Calgary Dinos basketball</li>
-        <li>SASA Talent Show</li>
-        <li>BBSA career panel</li>
-        <li>SSA games night</li>
-        <li>ColorStack team shoot</li>
-      </ul>
-      <h3>Contact</h3>
-      <ul role="list" class="links">
-        <li><a href="https://www.instagram.com/zee.what.i.see/">@zee.what.i.see</a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
-<footer><p>&copy; 2026 What my eyes Zee. All photographs by Zee.</p></footer>
+<footer><p>&copy; 2026 What my eyes Zee. All photographs by Zee.</p><a href="https://www.instagram.com/zee.what.i.see/">@zee.what.i.see</a></footer>
 
 <dialog class="lightbox" aria-label="Photo viewer">
   <div class="stage"></div>
