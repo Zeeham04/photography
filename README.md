@@ -1,4 +1,4 @@
-# What my eyes Zee
+# Zee what I see
 
 A static site in plain HTML, CSS and JavaScript. There is nothing to install or build.
 
