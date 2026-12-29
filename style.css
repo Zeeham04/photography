@@ -73,8 +73,10 @@ img { display: block; max-width: 100%; }
 .frame img { width: 100%; height: auto; transition: transform 1.4s var(--ease); }
 .frame:focus-visible { outline-offset: 3px; }
 @media (hover: hover) { .frame:hover img { transform: scale(1.03); } }
-.card h3 { font-size: clamp(1.5rem, 1.3rem + 0.6vw, 2rem); margin-top: 0.9rem; }
-.notes-toggle { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 44px; text-align: left; color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--line); transition: color 0.25s, border-color 0.25s; }
+.group + .group { margin-top: clamp(2.5rem, 6vw, 5.5rem); }
+.group h3 { font-size: clamp(2rem, 1.6rem + 1.8vw, 3.4rem); margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+.event { font: 400 clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem)/1.15 var(--serif); color: var(--text); }
+.notes-toggle { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 52px; text-align: left; color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--line); transition: color 0.25s, border-color 0.25s; }
 .notes-label::after { content: "+"; display: inline-block; width: 1em; margin-left: 0.4em; text-align: center; color: var(--accent); transition: transform 0.4s var(--ease); }
 .notes-toggle:hover, .notes-toggle[aria-expanded="true"] { color: var(--text); border-color: var(--accent); }
 .notes-toggle[aria-expanded="true"] .notes-label::after { transform: rotate(45deg); }
@@ -144,4 +146,10 @@ footer { padding: 1.5rem var(--edge); border-top: 1px solid var(--line); color: 
   .hero-media { will-change: auto; }
 }
 html:not(.js) .notes-label, html:not(.js) .filters { display: none; }
-html:not(.js) .grid { margin-top: 2.5rem; }
+html:not(.js) .group { margin-top: 2.5rem; }
+@media (max-width: 480px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--edge) * -1); }
+  .filters button { flex: none; }
+  .filters button::after { bottom: 0; }
+  .filters button:focus-visible { outline-offset: -3px; }
+}

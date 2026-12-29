@@ -21,38 +21,44 @@
 
   /* Masonry: pick a column for each card, then span enough 4px rows to fit it */
   const ROW = 4;
-  const grid = $('.grid');
+  const groups = $$('.group');
+  const grids = $$('.grid');
   const cards = $$('.card');
   const inner = (card) => card.firstElementChild;
-  const visible = () => cards.filter((c) => !c.hidden);
+  const groupOf = (card) => card.closest('.group');
+  const visible = () => cards.filter((c) => !groupOf(c).hidden);
   const setSpan = (card) => {
-    const gap = parseFloat(getComputedStyle(grid).columnGap) * 1.4;
+    const gap = parseFloat(getComputedStyle(card.parentElement).columnGap) * 1.4;
     card.style.gridRowEnd = `span ${Math.ceil((inner(card).offsetHeight + gap) / ROW)}`;
   };
-  function layout() {
+  function layoutGrid(grid) {
     grid.classList.add('masonry');
     const widths = getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat);
     const heights = widths.map(() => 0);
     const widest = Math.max(...widths);
-    for (const card of visible()) {
+    for (const card of grid.children) {
       const img = $('img', card);
       const ratio = img.getAttribute('height') / img.getAttribute('width');
       // Landscape photos lean towards the wide column on desktop.
       const score = heights.map((h, i) => h - (widths.length > 2 && ratio < 1 && widths[i] === widest ? widest * 0.5 : 0));
       const col = score.indexOf(Math.min(...score));
-      heights[col] += widths[col] * ratio + 130;
+      heights[col] += widths[col] * ratio + 90;
       card.style.gridColumn = col + 1;
     }
-    visible().forEach(setSpan);
+    [...grid.children].forEach(setSpan);
+  }
+  function layout() {
+    groups.filter((g) => !g.hidden).forEach((g) => layoutGrid($('.grid', g)));
     requestTick();
   }
   layout();
-  let lastWidth = grid.clientWidth;
+  const work = $('#work');
+  let lastWidth = work.clientWidth;
   new ResizeObserver(() => {
-    if (grid.clientWidth !== lastWidth) { lastWidth = grid.clientWidth; layout(); }
-  }).observe(grid);
+    if (work.clientWidth !== lastWidth) { lastWidth = work.clientWidth; layout(); }
+  }).observe(work);
   const cardResize = new ResizeObserver((entries) => entries.forEach((e) => {
-    if (!e.target.parentElement.hidden) setSpan(e.target.parentElement);
+    if (e.target.offsetHeight) setSpan(e.target.parentElement);
   }));
   cards.forEach((c) => cardResize.observe(inner(c)));
 
@@ -79,16 +85,17 @@
   async function applyFilter(name) {
     const run = ++filterRun;
     filterButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === name));
-    const matches = (c) => name === 'all' || c.dataset.category.split(' ').includes(name);
+    const matches = (g) => name === 'all' || g.dataset.type === name;
     const animate = !reduced.matches;
     const near = (r) => r.bottom > -innerHeight && r.top < innerHeight * 2;
     if (animate) {
-      const leaving = visible().filter((c) => !matches(c) && near(c.getBoundingClientRect()));
+      const leaving = visible().filter((c) => !matches(groupOf(c)) && near(c.getBoundingClientRect()));
       await Promise.all(leaving.map((c) => c.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.97)' }], { duration: 180, easing: 'ease-out', fill: 'forwards' }).finished));
       if (run !== filterRun) return;
     }
     const before = new Map(visible().map((c) => [c, c.getBoundingClientRect()]));
-    cards.forEach((c) => { c.getAnimations().forEach((a) => a.cancel()); c.hidden = !matches(c); });
+    cards.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    groups.forEach((g) => { g.hidden = !matches(g); });
     layout();
     // Keep the start of the grid in view if the page got shorter.
     const top = $('.filters').getBoundingClientRect().top;
@@ -123,8 +130,8 @@
   }
   function describe() {
     const card = set[index];
-    $('.lb-title', box).textContent = $('h3', card).textContent;
-    $('.lb-meta', box).textContent = $('.series', card).textContent;
+    $('.lb-title', box).textContent = $('.event', card).textContent;
+    $('.lb-meta', box).textContent = $('h3', groupOf(card)).textContent;
     $('.lb-count', box).textContent = `${index + 1} / ${set.length}`;
     [1, -1].forEach((d) => { new Image().src = $('.frame', set[wrap(index + d)]).dataset.full; });
   }
