@@ -24,3 +24,7 @@ Both go in the `about` section of `index.html`. Copy one of the `<li>` lines the
 If you skip the smaller copy, point `src` at the full file and delete `srcset`.
 
 Keep the `./` at the start of file paths, so the site works at either kind of address.
+
+## If you edit `style.css` or `script.js`
+
+Change the letters after `?v=` next to that file's name near the top of `index.html`. That makes browsers load the new version right away.

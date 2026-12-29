@@ -31,21 +31,60 @@
     const gap = parseFloat(getComputedStyle(card.parentElement).columnGap) * 1.4;
     card.style.gridRowEnd = `span ${Math.ceil((inner(card).offsetHeight + gap) / ROW)}`;
   };
+  // Choose a column for each photo, then column widths that make every column end on the same line.
+  function balance(ratios, widths, extra) {
+    const n = widths.length;
+    const full = widths.reduce((sum, w) => sum + w, 0);
+    const heights = widths.map(() => 0);
+    const sums = widths.map(() => 0);
+    const counts = widths.map(() => 0);
+    const pick = [];
+    let best = null;
+    let bestCost = Infinity;
+    // Skip choices that would stack photos far below the shortest column. Longer sections get less slack, for speed.
+    const slack = Math.max(...widths) * (ratios.length > 14 ? 0.3 : 1.1);
+    (function tryFrom(i, order) {
+      if (order >= bestCost) return;
+      if (i === ratios.length) {
+        if (counts.includes(0)) return;
+        let top = full;
+        let under = 0;
+        for (let c = 0; c < n; c++) { top += counts[c] * extra / sums[c]; under += 1 / sums[c]; }
+        const height = top / under;
+        let cost = order;
+        const fit = sums.map((sum, c) => (height - counts[c] * extra) / sum);
+        for (let c = 0; c < n; c++) cost += Math.abs(Math.log(Math.max(fit[c], 1) / widths[c]));
+        if (cost < bestCost) { bestCost = cost; best = { pick: pick.slice(), widths: fit }; }
+        return;
+      }
+      const low = Math.min(...heights);
+      for (let c = 0; c < n; c++) {
+        if (heights[c] - low > slack) continue;
+        const add = widths[c] * ratios[i] + extra;
+        const jump = (heights[c] - low) / full * 0.05;
+        pick[i] = c;
+        heights[c] += add; sums[c] += ratios[i]; counts[c]++;
+        tryFrom(i + 1, order + jump);
+        heights[c] -= add; sums[c] -= ratios[i]; counts[c]--;
+      }
+    })(0, 0);
+    return best || { pick: ratios.map((r, i) => i % n), widths };
+  }
   function layoutGrid(grid) {
     grid.classList.add('masonry');
+    // Clear old columns first, or a narrower window would keep an extra one.
+    [...grid.children].forEach((c) => { c.style.gridColumn = ''; });
+    grid.style.gridTemplateColumns = '';
     const widths = getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat);
-    const heights = widths.map(() => 0);
-    const widest = Math.max(...widths);
-    for (const card of grid.children) {
-      const img = $('img', card);
-      const ratio = img.getAttribute('height') / img.getAttribute('width');
-      // Landscape photos lean towards the wide column on desktop.
-      const score = heights.map((h, i) => h - (widths.length > 2 && ratio < 1 && widths[i] === widest ? widest * 0.5 : 0));
-      const col = score.indexOf(Math.min(...score));
-      heights[col] += widths[col] * ratio + 90;
-      card.style.gridColumn = col + 1;
+    const items = [...grid.children];
+    const extra = $('.notes-toggle', grid).offsetHeight + parseFloat(getComputedStyle(grid).columnGap) * 1.4;
+    const ratios = items.map((c) => { const i = $('img', c); return i.getAttribute('height') / i.getAttribute('width'); });
+    if (widths.length > 1) {
+      const plan = balance(ratios, widths, extra);
+      grid.style.gridTemplateColumns = plan.widths.map((w) => `minmax(0, ${w.toFixed(2)}fr)`).join(' ');
+      plan.pick.forEach((col, i) => { items[i].style.gridColumn = col + 1; });
     }
-    [...grid.children].forEach(setSpan);
+    items.forEach(setSpan);
   }
   function layout() {
     groups.filter((g) => !g.hidden).forEach((g) => layoutGrid($('.grid', g)));
