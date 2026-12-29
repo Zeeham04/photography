@@ -18,29 +18,75 @@
   const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
   addEventListener('scroll', requestTick, { passive: true });
 
-  /* Hero ring: drifts slowly, follows a drag, and turns with the scroll */
+  /* Hero helix: two strands of photos that twist as they travel, follow a drag, and turn with the scroll */
   const hero = $('.hero');
-  const ring = $('.ring');
+  const carousel = $('.carousel');
+  const helix = $('.helix');
   const drift = $('.drift');
   const heroText = $('.hero-text');
-  // 26 places on the ring; as they turn past the back they pick up the next photos in colour order.
-  const places = $$('img', ring);
-  const wheel = ring.dataset.photos.split(' ').map((p) => p.split('#'));
-  const gap = 360 / places.length;
-  let front = null;
-  function fillRing(at) {
-    if (at === front) return;
-    front = at;
-    for (let k = 0; k <= 16; k++) {
-      const p = at + (k % 2 ? (k + 1) / 2 : -k / 2); // nearest first
-      const [id, colour] = wheel[((p % wheel.length) + wheel.length) % wheel.length];
-      const place = places[((p % places.length) + places.length) % places.length];
-      if (place.dataset.id === id) continue;
-      place.dataset.id = id;
-      place.style.backgroundColor = `#${colour}`;
-      place.src = `./photos/${id}-card.jpg`;
+  // 23 pairs of places. A pair that leaves one end joins the other with the next photos in colour order.
+  const places = $$('img', helix);
+  const pairs = places.length / 2;
+  const wheel = helix.dataset.photos.split(' ').map((p) => p.split('#'));
+  const loop = (n, size) => ((n % size) + size) % size;
+  const PAIR = 60; // degrees of spin for each pair that goes by
+  let twist = 36;
+  let middle = null;
+  let reach = 0;
+  let spacing = 1;
+  function fillHelix(at) {
+    if (at === middle) return;
+    middle = at;
+    for (let k = 0; k < pairs; k++) {
+      const j = k % 2 ? (k + 1) / 2 : -k / 2; // middle first, so it loads first
+      for (let side = 0; side < 2; side++) {
+        const place = places[loop(at + j, pairs) * 2 + side];
+        place.style.setProperty('--j', j);
+        place.hidden = Math.abs(j) > reach;
+        const [id, colour] = wheel[loop((at + j) * 2 + side, wheel.length)];
+        if (place.hidden || place.dataset.id === id) continue;
+        place.dataset.id = id;
+        place.style.backgroundColor = `#${colour}`;
+        place.src = `./photos/${id}-card.jpg`;
+      }
     }
   }
+  // Fits the strand to the screen: how many pairs it needs, and the rungs and backbones between them.
+  function buildHelix() {
+    const styles = getComputedStyle(carousel);
+    const read = (name) => parseFloat(styles.getPropertyValue(name));
+    const upright = read('--lean') < -45;
+    const gap = read('--gap');
+    const wide = read('--wide');
+    twist = read('--twist');
+    spacing = helix.offsetWidth * gap;
+    // Each backbone is a chain of straight pieces, two between neighbouring pairs
+    const half = (twist / 4) * (Math.PI / 180);
+    const rise = 2 * wide * Math.sin(half);
+    helix.style.setProperty('--len', (Math.hypot(gap / 2, rise) * 1.03).toFixed(4));
+    helix.style.setProperty('--mid', (wide * Math.cos(half)).toFixed(4));
+    helix.style.setProperty('--pitch', `${-Math.atan2(rise, gap / 2)}rad`);
+    const length = upright ? carousel.offsetHeight : carousel.offsetWidth;
+    const need = Math.min((pairs - 1) / 2, Math.ceil((length / spacing / 2) * 1.25) + 1);
+    if (need === reach) return;
+    reach = need;
+    middle = null;
+    let ladder = $('.ladder', helix);
+    if (!ladder) {
+      ladder = document.createElement('div');
+      ladder.className = 'ladder';
+      helix.prepend(ladder);
+    }
+    let parts = '';
+    for (let j = -reach; j <= reach; j++) {
+      parts += `<i class="rung" style="--j:${j}"></i>`;
+      if (j === reach) break;
+      for (const at of [j + 0.25, j + 0.75]) for (const side of [0, 1]) for (const flat of [0, 90]) parts += `<i class="bone" style="--j:${at};--side:${side};--flat:${flat}deg"></i>`;
+    }
+    ladder.innerHTML = parts;
+  }
+  buildHelix();
+  new ResizeObserver(() => { buildHelix(); startHelix(); }).observe(carousel);
   // The eyes in the title follow the pointer; left alone, they look around. They blink either way.
   const irises = $$('.iris', hero);
   const lids = $$('.lid', hero);
@@ -81,36 +127,38 @@
   let dragX = null;
   let heroSeen = true;
   let lastTime = 0;
-  let ringFrame = 0;
-  function turnRing(now) {
-    ringFrame = 0;
+  let helixFrame = 0;
+  function turnHelix(now) {
+    helixFrame = 0;
     const dt = Math.min(now - lastTime, 50) / 16.7;
     lastTime = now;
     if (dragX === null) {
-      if (!paused && !reduced.matches) angle -= 0.09 * dt;
+      if (!paused && !reduced.matches) angle -= 0.3 * dt;
       angle += speed * dt;
       speed *= 0.94 ** dt;
     }
     const scrolled = reduced.matches ? 0 : clamp(scrollY / innerHeight);
     moveEyes(now, dt);
-    const spin = angle - scrolled * 70;
-    ring.style.setProperty('--spin', `${spin.toFixed(2)}deg`);
-    fillRing(Math.round(-spin / gap));
+    const spin = angle - scrolled * 150;
+    const travel = -spin / PAIR;
+    const at = Math.round(travel);
+    helix.style.setProperty('--slide', (at - travel).toFixed(4));
+    helix.style.setProperty('--turn', `${((at * twist - spin) % 360).toFixed(2)}deg`);
+    fillHelix(at);
     heroText.style.transform = scrolled ? `translate3d(0, ${(scrolled * innerHeight * 0.3).toFixed(1)}px, 0)` : '';
     heroText.style.opacity = 1 - scrolled * 1.3;
-    if (heroSeen && !document.hidden) ringFrame = requestAnimationFrame(turnRing);
+    if (heroSeen && !document.hidden) helixFrame = requestAnimationFrame(turnHelix);
   }
-  const startRing = () => { if (!ringFrame) { lastTime = performance.now(); ringFrame = requestAnimationFrame(turnRing); } };
-  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (heroSeen) startRing(); }).observe(hero);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && heroSeen) startRing(); });
-  const carousel = $('.carousel');
+  const startHelix = () => { if (!helixFrame) { lastTime = performance.now(); helixFrame = requestAnimationFrame(turnHelix); } };
+  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (heroSeen) startHelix(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && heroSeen) startHelix(); });
   carousel.addEventListener('pointerdown', (e) => { dragX = e.clientX; speed = 0; carousel.setPointerCapture(e.pointerId); });
   carousel.addEventListener('pointermove', (e) => {
     if (dragX === null) return;
-    const turn = (e.clientX - dragX) * 0.12;
+    const turn = ((e.clientX - dragX) / spacing) * PAIR;
     dragX = e.clientX;
     angle += turn;
-    speed = clamp(turn, -4, 4);
+    speed = clamp(turn, -12, 12);
   });
   ['pointerup', 'pointercancel'].forEach((t) => carousel.addEventListener(t, () => { dragX = null; }));
   drift.addEventListener('click', () => {
