@@ -47,8 +47,8 @@
   const look = { x: 0, y: 0, toX: 0, toY: 0, next: 1800, blink: 2600, pointerAt: -1e9 };
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || !heroSeen) return;
-    const box = irises[0].closest('svg').getBoundingClientRect();
-    const dx = e.clientX - box.right;
+    const [box, other] = $$('.eye', hero).map((eye) => eye.getBoundingClientRect());
+    const dx = e.clientX - (box.left + other.right) / 2;
     const dy = e.clientY - (box.top + box.height / 2);
     const far = Math.hypot(dx, dy) || 1;
     const pull = Math.min(1, far / 160);
