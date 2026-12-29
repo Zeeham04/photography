@@ -12,9 +12,9 @@ A static site in plain HTML, CSS and JavaScript. There is nothing to install or 
 
 `.nojekyll` is an empty file that tells GitHub Pages to serve these files as they are. Its name starts with a dot, so your computer may hide it. If it doesn't upload, choose **Add file > Create new file**, name it `.nojekyll` and commit.
 
-## Change the About text or add an email address
+## Change the About text or contact details
 
-The About text is in the `about` section near the top of `index.html`. Contact links are in the `<footer>` at the bottom. To add an email address, put `<a href="mailto:you@example.com">you@example.com</a>` next to the Instagram link. Anything you put there is public.
+The About text is in the `about` section near the top of `index.html`. Your email address and Instagram link are in the `contact` section near the bottom. The email address appears twice there, once in the link and once as text, so change both. Anything you put there is public.
 
 ## Add a photo
 

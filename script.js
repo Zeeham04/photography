@@ -186,8 +186,8 @@
   addEventListener('resize', () => { eyeAt = null; startOpening(); });
   reduced.addEventListener('change', () => { clearOpening(); startOpening(); });
   hero.addEventListener('focusin', () => { if (dive > 0.3) scrollTo({ top: 0, behavior: 'instant' }); });
-  const workTitle = $('#work-title');
-  new IntersectionObserver(([e], seen) => { if (e.isIntersecting) { workTitle.classList.add('seen'); seen.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(workTitle);
+  const titles = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach((e) => { e.target.classList.add('seen'); titles.unobserve(e.target); }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.rise').forEach((t) => titles.observe(t));
   drift.addEventListener('click', () => {
     paused = !paused;
     drift.setAttribute('aria-pressed', paused);
