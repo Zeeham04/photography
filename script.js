@@ -41,6 +41,40 @@
       place.src = `./photos/${id}-card.jpg`;
     }
   }
+  // The eyes in the title follow the pointer; left alone, they look around. They blink either way.
+  const irises = $$('.iris', hero);
+  const lids = $$('.lid', hero);
+  const look = { x: 0, y: 0, toX: 0, toY: 0, next: 1800, blink: 2600, pointerAt: -1e9 };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !heroSeen) return;
+    const box = irises[0].closest('svg').getBoundingClientRect();
+    const dx = e.clientX - box.right;
+    const dy = e.clientY - (box.top + box.height / 2);
+    const far = Math.hypot(dx, dy) || 1;
+    const pull = Math.min(1, far / 160);
+    look.toX = (dx / far) * pull;
+    look.toY = (dy / far) * pull;
+    look.pointerAt = performance.now();
+  }, { passive: true });
+  function moveEyes(now, dt) {
+    if (reduced.matches) return;
+    if (!paused && now - look.pointerAt > 4000 && now > look.next) {
+      const straight = Math.random() < 0.35;
+      look.toX = straight ? 0 : Math.random() * 2 - 1;
+      look.toY = straight ? 0 : Math.random() * 1.6 - 0.6;
+      look.next = now + 900 + Math.random() * 1800;
+    }
+    const step = 1 - 0.8 ** dt;
+    look.x += (look.toX - look.x) * step;
+    look.y += (look.toY - look.y) * step;
+    const shift = `translate(${(look.x * 17).toFixed(2)} ${(look.y * 9).toFixed(2)})`;
+    irises.forEach((iris) => iris.setAttribute('transform', shift));
+    if (!paused && now > look.blink) {
+      const shut = [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.02)', offset: 0.4 }, { transform: 'scaleY(0.02)', offset: 0.55 }, { transform: 'scaleY(1)' }];
+      lids.forEach((lid) => lid.animate(shut, { duration: 260, easing: 'ease-in-out' }));
+      look.blink = now + (Math.random() < 0.2 ? 380 : 2600 + Math.random() * 3200);
+    }
+  }
   let angle = 0;
   let speed = 0;
   let paused = false;
@@ -58,6 +92,7 @@
       speed *= 0.94 ** dt;
     }
     const scrolled = reduced.matches ? 0 : clamp(scrollY / innerHeight);
+    moveEyes(now, dt);
     const spin = angle - scrolled * 70;
     ring.style.setProperty('--spin', `${spin.toFixed(2)}deg`);
     fillRing(Math.round(-spin / gap));
