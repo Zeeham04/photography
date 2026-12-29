@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
 /* The e's in "eyes" are eyes: the closed lid is the letter's crossbar. script.js moves them. */
 .eye { display: inline-block; width: 0.47em; height: 0.47em; margin: 0 0.012em; vertical-align: -0.012em; overflow: visible; }
 .eye .letter { fill: currentColor; }
-.eye .white { fill: #fbfaf7; }
+.eye .lining { fill: #0e0f11; }
 .eye .shade { fill: rgba(14, 15, 17, 0.28); }
 .eye .lid { transform-origin: 50px 50px; }
 @media (max-aspect-ratio: 1/1) { .hero h1 { font-size: min(23vw, 17vh); line-height: 0.82; } .hero h1 br { display: inline; } }

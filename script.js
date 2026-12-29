@@ -86,7 +86,7 @@
     eyeAt = {
       x: x - text.left, y: y - text.top,
       toX: box.left + box.width / 2 - x, toY: box.top + box.height / 2 - y,
-      zoom: Math.max(20, Math.hypot(box.width, box.height) * 0.3 / (eye.width * 0.085)),
+      zoom: Math.max(20, Math.hypot(box.width, box.height) * 0.3 / (eye.width * 0.068)),
     };
   }
   function drawOpening() {
